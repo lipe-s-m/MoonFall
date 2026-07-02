@@ -3,14 +3,18 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-	[Header("ConfiguraÁıes de Movimento")]
+	[Header("Configura√ß√µes de Movimento")]
 	public float moveSpeed = 6f;
-	public float jumpForce = 5f;
-
-	[Tooltip("Quanto maior o valor, mais 'escorregadio' e pesado ele fica (0.1 a 0.3 È o ideal)")]
+	
+    [Tooltip("Quanto maior o valor, mais 'escorregadio' e pesado ele fica (0.1 a 0.3 √© o ideal)")]
 	public float movementSmoothTime = 0.15f;
 
-	[Header("DetecÁ„o de Ch„o")]
+    [Header("Configura√ß√µes de Pulo")]
+    public float jumpForce = 5f;
+    [Tooltip("For√ßa extra aplicada quando o jogador aperta 'S' no ar para cair r√°pido")]
+    public float fastFallForce = 12f;
+
+	[Header("Detec√ß√£o de Ch√£o")]
 	public float raycastDistance = 1.1f;
 	public LayerMask groundLayer;
 
@@ -18,7 +22,7 @@ public class PlayerController : MonoBehaviour
 	private float horizontalInput;
 	private bool isGrounded;
 
-	// Vari·vel de referÍncia exigida pelo SmoothDamp (ela guarda a velocidade atual internamente)
+	// Vari√°vel de refer√™ncia exigida pelo SmoothDamp (ela guarda a velocidade atual internamente)
 	private float velocityX = 0f;
 
 	void Start()
@@ -29,27 +33,37 @@ public class PlayerController : MonoBehaviour
 	void Update()
 	{
 		// Usamos GetAxisRaw para receber 0, 1 ou -1 instantaneamente.
-		// A suavidade ser· calculada matematicamente pelo nosso cÛdigo, dando mais controle.
 		horizontalInput = Input.GetAxisRaw("Horizontal");
 
 		CheckGrounded();
 
+        // MEC√ÇNICA DE PULO NORMAL
 		if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
 		{
 			rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-
 		}
+
+        // NOVA MEC√ÇNICA: FOR√áAR DESCIDA (Fast Fall)
+        // Se apertar 'S' E N√ÉO estiver no ch√£o (est√° no ar)
+        if (Input.GetKeyDown(KeyCode.S) && !isGrounded)
+        {
+            // 1. Zeramos a velocidade vertical atual (Y) para matar qualquer in√©rcia de subida
+            rb.velocity = new Vector3(rb.velocity.x, 0f, 0f);
+
+            // 2. Aplicamos um forte impulso para baixo
+            rb.AddForce(Vector3.down * fastFallForce, ForceMode.Impulse);
+        }
 	}
 
 	void FixedUpdate()
 	{
-		// 1. Qual È a velocidade m·xima que queremos atingir?
+		// 1. Qual √© a velocidade m√°xima que queremos atingir?
 		float targetSpeed = horizontalInput * moveSpeed;
 
-		// 2. Calcula a inÈrcia (SmoothDamp cria uma transiÁ„o suave da velocidade atual para a desejada)
+		// 2. Calcula a in√©rcia (SmoothDamp cria uma transi√ß√£o suave da velocidade atual para a desejada)
 		float smoothedSpeed = Mathf.SmoothDamp(rb.velocity.x, targetSpeed, ref velocityX, movementSmoothTime);
 
-		// 3. Aplica a velocidade suavizada no eixo X, mantÈm o Y normal (gravidade) e trava o Z (2.5D)
+		// 3. Aplica a velocidade suavizada no eixo X, mant√©m o Y normal (gravidade) e trava o Z (2.5D)
 		rb.velocity = new Vector3(smoothedSpeed, rb.velocity.y, 0f);
 	}
 

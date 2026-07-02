@@ -5,7 +5,19 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 52028dc4db078d844be248c80e4b507f
+  - enabled: 1
+    path: Assets/LUNA.unity
+    guid: cf90593d3480481428124ab95b544574
+  - enabled: 1
+    path: Assets/Scenes/Fase2.unity
+    guid: 53a1934764bcdd24fa90801ea21846c1
+  - enabled: 1
+    path: Assets/Scenes/Fase3.unity
+    guid: 94852c9b3983fc14694070569639fb87
   m_configObjects: {}
