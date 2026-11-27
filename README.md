@@ -1,10 +1,12 @@
 # L.U.N.A.
 
+![Menu inicial do L.U.N.A.](Assets/MenuWallpaper.png)
+
 Jogo de plataforma **2.5D**, com exploração, sobrevivência e furtividade em uma base lunar. Desenvolvido como trabalho de **Computação Gráfica** do curso de Ciência da Computação da **UFRRJ**, utilizando Unity e C#.
 
 O jogador controla **Cooper**, atravessa a superfície e o interior da base, administra a energia da lanterna e enfrenta os perigos controlados por Luna. O código está neste repositório, chamado `MoonFall`; o nome do jogo é **L.U.N.A.**
 
-**Desenvolvimento principal:** [Felipe Serejo Monteiro](https://github.com/lipe-s-m).
+**Liderança e desenvolvimento:** [Felipe Serejo Monteiro](https://github.com/lipe-s-m).
 
 ## Mecânicas e recursos
 
@@ -95,7 +97,7 @@ Na reimportação, confira o Console, as referências do Inspector, os assets LF
 
 ## Autoria e créditos
 
-**Felipe Serejo Monteiro** foi o principal responsável pelo desenvolvimento e pela implementação do jogo.
+**Felipe Serejo Monteiro** liderou o projeto e foi o principal responsável pelo desenvolvimento e pela implementação do jogo.
 
 O relatório acadêmico original da etapa 3 registra a equipe: **Daniel Pereira, Felipe Serejo, Guilherme Fernandes e Wanderson Santiago**, no curso de Ciência da Computação da UFRRJ.
 
